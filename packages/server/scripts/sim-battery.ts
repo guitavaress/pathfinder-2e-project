@@ -11,7 +11,17 @@
  * narrador é bom. Ela responde uma pergunta só, que é a que importa antes de
  * mergear: **a engine se contradiz em algum momento?**
  *
- * 100% determinística: mesma seed, mesmo resultado. Sem llama-server, sem rede.
+ * Sem llama-server, sem rede, sem GPU.
+ *
+ * ATENÇÃO — a seed NÃO fixa a rodada. Ela escolhe os PERSONAGENS e os
+ * INIMIGOS (`makeCorpusCharacter`, e o índice do pool de criaturas); os dados
+ * são rolados pelo `Math.random` da engine real, porque `combat.ts` não
+ * recebe RNG injetável. Consequência que importa: **uma violação encontrada
+ * aqui não é reproduzível rodando de novo com a mesma seed.**
+ *
+ * Este cabeçalho afirmou "100% determinística" até 2026-08-22, e era falso —
+ * mesma classe de bug que o ADR-012 documenta: um comentário prometendo uma
+ * garantia que o código não dá. Fechar isso é o item W-11 do roadmap.
  *
  * Uso:
  *   npx tsx scripts/sim-battery.ts                    # 12 personagens, seed 2026
