@@ -12,7 +12,7 @@ de memória em markdown), `packages/server` (Express + agente GM),
 | o que o sistema **faz hoje**, e os números medidos | [`docs/ESTADO.md`](docs/ESTADO.md) |
 | **por que** foi decidido assim | [`docs/adr/`](docs/adr/README.md) |
 | o que **falta** | [`docs/ROADMAP.md`](docs/ROADMAP.md) |
-| o que ainda **não foi decidido** | [`docs/QUESTOES-ABERTAS.md`](docs/QUESTOES-ABERTAS.md) |
+| o que ainda **não foi decidido** | [`docs/QUESTOES-ABERTAS.md`](docs/QUESTOES-ABERTAS.md) — decidido no [Notion](https://app.notion.com/p/3caca21f3d82814ab24bfac64550bc19) |
 | o que já foi **entregue**, e quando | [`docs/HISTORICO.md`](docs/HISTORICO.md) |
 
 **Antes de qualquer mudança de arquitetura, ou ao pegar trabalho do roadmap, leia
@@ -22,6 +22,19 @@ os ADRs.** Se uma tarefa contradisser uma decisão registrada, **PARE e sinalize
 ele vive no bloco gerado do `ESTADO.md`, e `npm run status -- --write` o
 atualiza. Um teste (`docs-lint`) fica vermelho se alguém repetir um número
 volátil em documento de prosa — inclusive aqui.
+
+**Três ferramentas, uma verdade.** O repositório é a fonte; Notion e Vibe Kanban
+são pontas, nunca cópias — cada coisa vive num sistema por vez, e mudar de
+sistema é transição de estado, não duplicação:
+
+| onde | o quê |
+|---|---|
+| **Notion** | as questões em aberto, enquanto não são decididas |
+| **git** (`docs/`) | ADRs, ESTADO, ROADMAP, HISTORICO — a verdade |
+| **Vibe Kanban** | execução dos itens `W-NN` por agente |
+
+Fluxo: questão decidida no Notion → ADR no repo → item `W-NN` no roadmap →
+card no Kanban → PR → `HISTORICO.md`.
 
 ## Doutrinas do projeto (não negociáveis)
 

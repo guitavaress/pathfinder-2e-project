@@ -7,6 +7,12 @@
 >
 > Nenhuma delas deve ser respondida escrevendo código primeiro. A regra do
 > projeto é a inversa: **medição, decisão, código.**
+>
+> **Onde elas são respondidas:** no Notion, em
+> [Pathfinder 2e — Decisões](https://app.notion.com/p/3caca21f3d82814ab24bfac64550bc19).
+> Este arquivo é o registro versionado; lá é onde a decisão acontece, com status
+> e comentário, longe do terminal. Quando uma questão é decidida, ela vira ADR
+> aqui e sai de ambos.
 
 Levantadas em **2026-08-22**, a partir de uma auditoria do código e da
 documentação. Cada uma traz o que está em jogo, o que já está medido, e as
