@@ -34,7 +34,11 @@ volátil em documento de prosa — inclusive aqui.
 **Uma ferramenta: o repositório.** Notion e Vibe Kanban foram largados em
 2026-12-12 — com uma pessoa e uma tarefa por vez, eram cópia, e cópia deriva.
 Fluxo: questão em `QUESTOES-ABERTAS.md` → decidida em sessão de grill → ADR no
-repo → item `W-NN` no roadmap → PR → `HISTORICO.md`.
+repo → item `W-NN` no roadmap → worker no Orca → PR → `HISTORICO.md`.
+
+**Workers são disparados pelo Orca** (`orca-ide`, skill `orchestration`), não
+pelo sub-agente embutido: é no Orca que o dono acompanha worktrees, terminais e
+heartbeats. Consulta curta só de leitura fica inline.
 
 ## Doutrinas do projeto (não negociáveis)
 
