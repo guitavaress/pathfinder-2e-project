@@ -4,12 +4,7 @@
 > Texto preservado por recorte, sem reescrita. Os números aqui são **snapshot**
 > da data em que foram medidos — o presente vive em [`../ESTADO.md`](../ESTADO.md).
 
-- **Status:** **Substituído em parte por [ADR-014](0014-nomenclatura-e-execucao.md)
-  em 2026-08-22.** A ordem executada é história e está em
-  [`../HISTORICO.md`](../HISTORICO.md); a *unidade* "Fase" foi aposentada,
-  porque as entregas que deram certo não vieram deste plano — nasceram de censo.
-  O que sobrevive deste ADR é o princípio: **fase posterior assume a anterior
-  pronta**, e não se abrem frentes paralelas.
+- **Status:** **Revogado em 2026-12-12.** Ver a emenda no fim.
 - **Status original:** Aceito (a validar na prática).
 - **Decisão:** Evoluir nesta sequência, por retorno sobre esforço:
   1. **Confiabilidade** — saídas de tool restritas por gramática (GBNF do
@@ -45,3 +40,12 @@
   75/75 antigo é de 2026-07-05, medido no LM Studio antes da migração, e não é
   comparável).
 
+
+## Revogado em 2026-12-12
+
+Só sobrava plano morto e história. A ordem executada está no
+[HISTORICO](../HISTORICO.md); a unidade "Fase" foi aposentada pelo
+[ADR-014](0014-nomenclatura-e-execucao.md); e o princípio que sobrevivia — não
+abrir frentes paralelas — mora no `CLAUDE.md` ("uma tarefa por vez"). O que
+decide a ordem do trabalho agora é o [ADR-015](0015-pronto-e-uma-campanha-sem-estado-mentindo.md).
+O arquivo fica como registro; o número não é reutilizado.

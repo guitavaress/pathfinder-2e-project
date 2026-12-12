@@ -1,6 +1,6 @@
 # ADR-014 — Nomenclatura do trabalho e configuração de execução
 
-- **Status:** Aceito em 2026-08-22.
+- **Status:** Aceito em 2026-08-22 · **fundido no `CLAUDE.md` em 2026-12-12** (ver o fim).
 - **Contexto:** a auditoria de 2026-08-22 encontrou **nove esquemas de
   identificação simultâneos**, com colisão confirmada, e um vocabulário de
   planejamento que a própria história do projeto já havia desmentido.
@@ -79,3 +79,10 @@ ou com `/model` em sessão.
 O contador `W-NN` passar de três dígitos, ou se o projeto voltar a ter trabalho
 grande o bastante para exigir uma unidade acima do item (aí a unidade nova nasce
 com ADR próprio — e não se chama "Fase").
+
+## Fundido no `CLAUDE.md` em 2026-12-12
+
+É convenção de trabalho, não decisão de arquitetura. A fonte passa a ser o
+`CLAUDE.md` (seções "Nomenclatura" e "Modelo e Effort"). O arquivo fica como
+registro do porquê; o contador `W-NN` e a regra "número nunca reutilizado"
+continuam valendo.

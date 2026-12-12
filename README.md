@@ -16,35 +16,41 @@ deterministic, tested code. The model does exactly two things: call tools, and n
 
 - **Combat** — initiative, the three-action economy with costs read from the rules dataset,
   Multiple Attack Penalty, automatic damage with crits and Sneak Attack, typed damage with
-  immunity/weakness/resistance, persistent damage, and full RAW **dying/recovery** rules. You can
-  die.
+  immunity/weakness/resistance, persistent damage, and RAW **dying/recovery** with declared solo house rules (stabilizing
+  wakes you at 1 HP — [ADR-016](docs/adr/0016-o-ritmo-do-turno.md)). You can die. *Known gaps,
+  fixes queued:* HP set outside a Strike can reach 0 without dying, and wounded is never cleared
+  yet. *(test: `packages/server/src/gm/combat.test.ts`)*
 - **Named enemies use their official bestiary statblocks** — real AC/HP/saves/attacks, code-driven
-  reactions like Reactive Strike, enemy spellcasters.
+  reactions like Reactive Strike, enemy spellcasters. *(test: `packages/server/src/gm/enemy-turn.test.ts`)*
 - **Encounter difficulty enforced by the GM Core XP budget** for your *real* party size. Solo play
   gets solo-sized encounters: the engine trims whatever the model over-declares, never lets a
   creature far above your level join, and counts defeated enemies toward the budget so
-  "reinforcement waves" can't recreate a TPK.
-- **Spells** with real slots and focus points, heightening, spell attacks vs AC and the target's
-  *actual* save vs your DC.
+  "reinforcement waves" can't recreate a TPK. *(test: `packages/server/src/gm/encounter.test.ts`)*
+- **Spells** with real slots and focus points, spell attacks vs AC and the target's *actual* save
+  vs your DC. *Known gap, fix queued:* heightening to a rank you have no slot for isn't blocked
+  yet. *(test: `packages/server/src/gm/cast-spell.test.ts`)*
 - **Items grounded in your sheet** — `use_item` throws the bomb you actually carry, with its real
-  statblock and its real quantity.
-- **Rest** with the real recovery rules (overnight and Treat Wounds). Invented healing is rejected.
+  statblock and its real quantity. *(test: `packages/server/src/gm/use-item.test.ts`)*
+- **Rest** with the real recovery rules (overnight and Treat Wounds). *Known gap, fix queued:* the
+  generic state tool still lets the model pick a positive HP change when a healer's toolkit is
+  carried, and the Treat Wounds cooldown is only narrated. *(test: `packages/server/src/gm/rest.test.ts`)*
 - **Skill actions with consequences** — Demoralize applies frightened, Trip applies prone, Grapple
   applies grabbed, Escape breaks you free. Each entry is locked to the official text by a
-  conformance test.
+  conformance test. *(test: `packages/server/src/rules/skill-actions.test.ts`)*
 - **Active effects with a deadline read from the data** — a buff exists only if the dataset knows
-  it *and* your sheet grants it, and it **expires in code**. An effect that never expires is an
-  invented permanent bonus.
+  it *and* your sheet grants it, and it **expires in code**. *Known gap, fix queued:* effects with
+  unlimited duration (stances included) don't expire yet. *(test: `packages/server/src/rules/active-effects.test.ts`)*
 - **Rule elements as data** — the engine reads the Foundry PF2e rule elements from your feats,
   heritage and ancestry instead of hardcoding them. A modifier whose condition the engine cannot
-  decide is **never** applied silently.
-- **Companions** — up to a party of four, with their combat turns resolved in code.
+  decide is **never** applied. *Known gap, fix queued:* the engine doesn't yet tell you when it
+  skipped one. *(test: `packages/server/src/rules/actor-modifiers.test.ts`)*
+- **Companions** — up to a party of four, with their combat turns resolved in code. *(test: `packages/server/src/gm/companion.test.ts`)*
 - **An ability palette (`@`)** in the composer: point at a feat or spell and the engine looks up
-  exactly that one, instead of guessing between same-named rules.
+  exactly that one, instead of guessing between same-named rules. *(test: `packages/server/src/gm/palette.test.ts`)*
 - **The engine declares what it does *not* automate.** A feat it recognizes but cannot execute
   produces an explicit line in the mechanical summary and a marker in the log — because roughly
-  half of all PF2e feats are plain prose in *every* source, including Foundry's. The goal is not to
-  automate everything; it's to be impeccable about knowing what it knows.
+  half of all PF2e feats are plain prose in *every* source, including Foundry's. *Known gap, fix
+  queued:* Strikes and reactions don't declare yet. *(test: `packages/server/src/gm/adjudication.test.ts`)*
 
 ## How it works
 

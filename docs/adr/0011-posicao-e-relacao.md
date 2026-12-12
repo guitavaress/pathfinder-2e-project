@@ -5,6 +5,8 @@
 > da data em que foram medidos — o presente vive em [`../ESTADO.md`](../ESTADO.md).
 
 
+> **Fundido no [ADR-001](0001-nao-migrar-para-foundry-vtt.md) em 2026-12-12.** A restrição continua valendo por lá, e as reações com gatilho posicional ficam **fora de escopo** (questão Q-E). Este arquivo fica como registro das medições e do desenho relacional.
+
 **Data:** 2026-08-15 · **Revisa:** a Fase 3 do ADR-003. **Preserva:** ADR-001.
 
 **Status:** a **restrição** é aceita e vale; o **plano de fase** que ela

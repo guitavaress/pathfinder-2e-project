@@ -1,6 +1,6 @@
 # ADR-013 — Documentação separada por tempo verbal; número medido não mora em prosa
 
-- **Status:** Aceito em 2026-08-22.
+- **Status:** Aceito em 2026-08-22 · **emendado em 2026-12-12**: o README passa a citar teste.
 - **Contexto:** uma auditoria da documentação inteira, feita com a suíte rodada
   de verdade, não encontrou um documento desatualizado — encontrou uma estrutura
   que **produz** desatualização.
@@ -73,3 +73,16 @@ O `docs-lint` começar a ser contornado (número medido reaparecendo em prosa
 disfarçado, ou padrões sendo removidos da lista para "passar"). Isso seria sinal
 de que a regra 2 está cara demais — e a resposta é baratear a geração, nunca
 afrouxar a checagem.
+
+## Emendado em 2026-12-12 — afirmação também deriva
+
+O `docs-lint` policia número em prosa, mas não **afirmação**. Na data, o README
+prometia "Invented healing is rejected", "full RAW dying/recovery", "expires in
+code" e "real slots… heightening" — e as quatro eram falsas (code-review de
+2026-12-12). Número errado não machuca ninguém; promessa falsa na vitrine sim.
+
+**Decisão (Q20):** cada item da lista "What the engine actually runs" do README
+cita o arquivo de teste que o prova, e o `docs-lint` confere que o arquivo
+existe. Item sem teste sai da lista. Quando um ADR é superado pelo código, ele
+ganha uma seção **"Emendado em <data>"** em vez de ser reescrito (convenção no
+[índice](README.md)).

@@ -12,29 +12,29 @@ de memória em markdown), `packages/server` (Express + agente GM),
 | o que o sistema **faz hoje**, e os números medidos | [`docs/ESTADO.md`](docs/ESTADO.md) |
 | **por que** foi decidido assim | [`docs/adr/`](docs/adr/README.md) |
 | o que **falta** | [`docs/ROADMAP.md`](docs/ROADMAP.md) |
-| o que ainda **não foi decidido** | [`docs/QUESTOES-ABERTAS.md`](docs/QUESTOES-ABERTAS.md) — decidido no [Notion](https://app.notion.com/p/3caca21f3d82814ab24bfac64550bc19) |
+| o que ainda **não foi decidido** | [`docs/QUESTOES-ABERTAS.md`](docs/QUESTOES-ABERTAS.md) — decidido em sessão de grill |
 | o que já foi **entregue**, e quando | [`docs/HISTORICO.md`](docs/HISTORICO.md) |
 
+**O que é "pronto"** ([ADR-015](docs/adr/0015-pronto-e-uma-campanha-sem-estado-mentindo.md)):
+uma campanha do nível 1 ao 5, jogada pelo dono, **sem estado mentindo no
+núcleo** — HP, dying, wounded, condições, slots, efeitos. Por isso o roadmap põe
+o núcleo na frente e congela a cobertura nova de regra até ele ter invariantes
+na `npm run sim`.
+
 **Antes de qualquer mudança de arquitetura, ou ao pegar trabalho do roadmap, leia
-os ADRs.** Se uma tarefa contradisser uma decisão registrada, **PARE e sinalize**.
+os ADRs.** Se uma tarefa contradisser uma decisão registrada, **PARE e sinalize**
+— inclusive quando a contradição for de uma recomendação sua. Um ADR superado
+pelo código ganha uma seção "Emendado em <data>", não é reescrito.
 
 **Número medido não se escreve em prosa** ([ADR-013](docs/adr/0013-documentacao-por-tempo-verbal.md)):
 ele vive no bloco gerado do `ESTADO.md`, e `npm run status -- --write` o
 atualiza. Um teste (`docs-lint`) fica vermelho se alguém repetir um número
 volátil em documento de prosa — inclusive aqui.
 
-**Três ferramentas, uma verdade.** O repositório é a fonte; Notion e Vibe Kanban
-são pontas, nunca cópias — cada coisa vive num sistema por vez, e mudar de
-sistema é transição de estado, não duplicação:
-
-| onde | o quê |
-|---|---|
-| **Notion** | as questões em aberto, enquanto não são decididas |
-| **git** (`docs/`) | ADRs, ESTADO, ROADMAP, HISTORICO — a verdade |
-| **Vibe Kanban** | execução dos itens `W-NN` por agente |
-
-Fluxo: questão decidida no Notion → ADR no repo → item `W-NN` no roadmap →
-card no Kanban → PR → `HISTORICO.md`.
+**Uma ferramenta: o repositório.** Notion e Vibe Kanban foram largados em
+2026-12-12 — com uma pessoa e uma tarefa por vez, eram cópia, e cópia deriva.
+Fluxo: questão em `QUESTOES-ABERTAS.md` → decidida em sessão de grill → ADR no
+repo → item `W-NN` no roadmap → PR → `HISTORICO.md`.
 
 ## Doutrinas do projeto (não negociáveis)
 
@@ -98,7 +98,10 @@ daquele grau.
 
 O narrador recebe os resultados mecânicos numerados como última mensagem e é
 proibido de inventar ou inverter; **o que não está nas linhas não aconteceu**.
-Cura, dano e itens sem fonte na ficha são rejeitados pela engine.
+Cura, dano e itens sem fonte na ficha devem ser rejeitados pela engine — **e
+hoje não são todos**: o `update_state` ainda deixa o modelo escolher HP (W-13).
+A lista do que o código descumpre está em "Onde a tabela acima está errada
+hoje", no `ESTADO.md`: leia antes de confiar numa doutrina como fato.
 
 **Vale também para o que a engine NÃO faz**
 ([ADR-012](docs/adr/0012-o-teto-esta-na-fonte.md)): habilidade da ficha que ela
@@ -107,12 +110,16 @@ reconhece mas não executa é **DECLARADA** — linha própria no resumo e event
 **quatro** caminhos que invocam habilidade de ficha: `spend_actions`,
 `roll_check`, `cast_spell` e `use_item`. Fonte única em `declareAdjudicated` — a
 declaração nasceu só no `spend_actions` e ficou lá um PR inteiro valendo para um
-caminho de quatro.
+caminho de quatro — e o code-review de 2026-12-12 achou que ainda falha no Strike
+do `roll_check` e na reação/free action do `spend_actions` (W-18).
 
-**O alvo do projeto não é automatizar tudo — é ser impecável em saber o que
-sabe.** A linha `[T9]` mede isso a cada `npm test`, com **piso absoluto**
-(`MECHANIZED_FLOOR`/`KNOWN_FLOOR`, exportados de `rules/coverage.ts`). Proporção
-não sobrevive a mudança de escopo; contagem absoluta sobrevive.
+**Saber o que sabe é restrição, não alvo** — o alvo é o do ADR-015. A linha
+`[T9]` garante que a engine não fique mais silenciosa a cada `npm test`, com
+**piso absoluto** (`MECHANIZED_FLOOR`/`KNOWN_FLOOR`, exportados de
+`rules/coverage.ts`). Proporção não sobrevive a mudança de escopo; contagem
+absoluta sobrevive. Cuidado ao ler o `[T9]`: ele é auditoria estática e **não**
+mede o que o jogador vê — conta como DECLARADO o `skipped` que o runtime ainda
+descarta (W-18), e como CEGO a prosa que o runtime declara quando citada.
 
 ## Como trabalhamos
 
@@ -135,6 +142,9 @@ sessão. Item de roadmap que foge do default declara o seu no cabeçalho
 
 ### Nomenclatura
 
+Esta seção é a fonte (o [ADR-014](docs/adr/0014-nomenclatura-e-execucao.md) foi
+fundido aqui e guarda só o porquê).
+
 - **`ADR-NNN`** — decisões, um arquivo por decisão em `docs/adr/`. Número nunca
   reutilizado.
 - **`W-NN`** — item de trabalho futuro. **Um item = uma branch = um PR.**
@@ -152,14 +162,20 @@ sessão. Item de roadmap que foge do default declara o seu no cabeçalho
   a bateria feat-audit.
 - **`npm run sim` responde UMA pergunta** — *a engine se contradiz?* — e **não
   substitui play-test**: cena, ritmo e voz continuam exigindo o jogador. Ao mexer
-  no turno, a bateria e o `runRulesStage` **compartilham**
-  `resolveRoundEnd`/`beginPlayerRound` de propósito: copiar a sequência faria a
-  bateria medir uma ficção.
+  no turno, a bateria e o `runRulesStage` **devem compartilhar** a sequência
+  inteira: copiar faria a bateria medir uma ficção. **Hoje compartilham só
+  `resolveRoundEnd`/`beginPlayerRound`** — a sim pula `dispatchToolCall`, as
+  reações inimigas e o ramo de dying, que é cópia à mão. Isso é o W-12, e é o
+  primeiro item do roadmap.
 - **Ao mexer no JUIZ da bateria**, rode `replay-judge.ts` antes de gastar GPU —
   ele separa "o juiz mudou de opinião" de "o jogo mudou".
-- **Proposta de trabalho novo nasce de censo com métrica no `npm test`**, não de
-  cronograma. Foi assim que as entregas que deram certo nasceram, e é por não ser
-  assim que os planos escritos no abstrato precisaram ser reescritos.
+- **Proposta de trabalho novo nasce de censo ou de play-test**, não de
+  cronograma. Censo: um número que mediu o buraco. Play-test: um achado do dono
+  jogando, com transcript ou save que reproduza — ritmo, voz e memória nunca
+  viram métrica de teste, e excluí-los por construção foi como o projeto passou
+  meses medindo cobertura com bugs de estado no núcleo.
+- **Nenhum aparelho de processo novo** (métrica, lint, ferramenta, sistema)
+  até o núcleo do ADR-015 ter invariantes. O processo já pesa mais que o produto.
 
 ## Fluxos e restrições
 
@@ -171,8 +187,10 @@ sessão. Item de roadmap que foge do default declara o seu no cabeçalho
 - **Não mergear na `main` sem aprovação explícita** do usuário (ele play-testa
   antes).
 - **Baterias longas de GPU só iniciam com OK explícito.**
-- Idioma: jogo, UI, prompts e brain em **inglês**; conversa, comentários, ADRs e
-  commits em **português**. String nova: pergunte quem é a audiência.
+- Idioma ([ADR-017](docs/adr/0017-idioma.md)): jogo, UI (inclusive o Grimório),
+  prompts e brain em **inglês**; conversa, comentários, ADRs e commits em
+  **português**. Comentário antigo em inglês só muda quando o trecho é tocado.
+  String nova: pergunte quem é a audiência.
 
 ## Modelo (llama.cpp)
 

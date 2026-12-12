@@ -6,7 +6,7 @@
 
 
 **Data:** 2026-08-15 · **Status:** aceito, implementado na branch
-`fix/contrato-desligado`.
+`fix/contrato-desligado`. **Emendado em 2026-12-12** (ver o fim).
 
 **Contexto.** O usuário levantou a suspeita certa: "os testes só medem os
 personagens que eu criei, e cada personagem ou feature nova traz bugs novos".
@@ -82,3 +82,20 @@ alguém marcaria como `skip`. O que se exige é que o silêncio **não cresça**
 mudança deixou a engine mais silenciosa), ou se alguém propuser trocar de fonte
 de dados — a resposta já está medida aqui.
 
+
+## Emendado em 2026-12-12
+
+1. **O invariante mudou de forma.** O texto acima descreve um teto proporcional
+   congelado; o código o trocou, em 2026-08-16, por **pisos absolutos**
+   (`MECHANIZED_FLOOR` e `KNOWN_FLOOR` em `rules/coverage.ts`). A razão está no
+   comentário de lá: proporção não sobrevive a mudança de escopo. O texto acima
+   é snapshot.
+2. **"Saber o que sabe" deixa de ser o alvo do projeto.** O
+   [ADR-015](0015-pronto-e-uma-campanha-sem-estado-mentindo.md) define "pronto"
+   como uma campanha sem estado mentindo; o `[T9]` vira restrição de
+   não-regressão. A frase deste ADR de que exigir zero CEGO seria desonesto
+   continua de pé — e foi ela que derrubou a primeira resposta da questão Q-A.
+3. **A lição deste ADR era violada pela própria rede.** "Comportamento atrás de
+   dependência externa precisa de unidade testável sem ela" — e a `npm run sim`
+   chamava `executeTool` direto, sem `dispatchToolCall`, sem as reações inimigas
+   e com uma cópia à mão do ramo de dying. É o primeiro item do roadmap.

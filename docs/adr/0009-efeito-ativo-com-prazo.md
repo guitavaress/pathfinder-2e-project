@@ -4,7 +4,7 @@
 > Texto preservado por recorte, sem reescrita. Os números aqui são **snapshot**
 > da data em que foram medidos — o presente vive em [`../ESTADO.md`](../ESTADO.md).
 
-- **Status:** Aceito (2026-08-12). Implementado na Fase 2.6.
+- **Status:** Aceito (2026-08-12). Implementado na Fase 2.6 · **emendado em 2026-12-12** (ver o fim).
 - **Contexto:** O ADR-008 nomeou o teto certo — sem saber que efeitos estão
   ativos, `self:effect:*` é indecidível — mas errou onde estava o valor. Medindo
   antes de construir: `effects.json` tem **2.815 docs, 2.674 com rule elements**
@@ -58,3 +58,30 @@
   de `spellcasting` (544). **Nota de 2026-08-15:** isso era a Fase 3, que foi
   retirada do roadmap; a família segue indecidível e sem dono (ver ADR-011).
 
+
+## Emendado em 2026-12-12 — `unlimited` tem fim, e o efeito não cai na criatura errada
+
+**1. O invariante 1 era violado.** `isExpired` (`rules/active-effects.ts`)
+devolve falso para todo efeito `unlimited`, e `durationOf` transforma unidade
+desconhecida em `unlimited` — com um comentário afirmando que ela sai no fim do
+combate ou no descanso. Medido no code-review: 53 documentos concedem efeito
+`unlimited`, 15 deles posturas; duas posturas ativas ao mesmo tempo sobreviviam
+ao fim do combate e ao descanso. Era o "bônus permanente inventado" que este ADR
+proíbe. **Decisão (Q13):**
+- **Postura:** uma por vez — entrar numa nova encerra a anterior (esse é o
+  chamador de `removeEffect`, que deixa de ser código morto) — e termina no fim
+  do combate.
+- **Demais `unlimited`:** saem no descanso, de forma declarada.
+- **Unidade desconhecida:** o efeito **não é concedido** — indecidível não
+  aplica ([ADR-008](0008-rule-element-decidivel.md)).
+
+**2. Efeito em terceiros (Q-C).** Continua fora de escopo — **até um play-test
+pedir**: é o que deixaria o caster de suporte jogar com companheiros. Mas o
+code-review achou que o "fora de escopo" não era declarado, era **errado**: em
+`cast_spell`, uma magia de cura mirando um aliado curava o **jogador**, e uma
+magia benigna mirando um aliado punha o efeito **no conjurador**. Conserto: cura
+em aliado vai para o HP do aliado (o combatente já tem HP próprio); efeito
+benigno em aliado é declarado, nunca aplicado ao conjurador.
+
+**3. `hours`/`days`** deixam de ser dívida sem dono: o relógio do
+[ADR-018](0018-relogio-de-jogo.md) os expira.

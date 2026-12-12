@@ -129,6 +129,36 @@ describe("documentação: número medido não mora em prosa (ADR-013)", () => {
   });
 });
 
+describe("documentação: promessa do README cita o teste que a prova (emenda do ADR-013)", () => {
+  /**
+   * Em 2026-12-12 o README prometia "Invented healing is rejected", "full RAW
+   * dying", "expires in code" e "heightening" — as quatro falsas. Número errado
+   * não machuca ninguém; promessa falsa na vitrine, sim. Cada item da lista
+   * "What the engine actually runs" precisa apontar um arquivo de teste que
+   * exista. Não prova que o teste cobre a frase — prova que alguém teve de
+   * escolher um, e que ele não sumiu.
+   */
+  it("cada item de 'What the engine actually runs' cita um teste que existe", () => {
+    const texto = ler("README.md");
+    const ini = texto.indexOf("## What the engine actually runs");
+    expect(ini, "seção 'What the engine actually runs' sumiu do README").toBeGreaterThanOrEqual(0);
+    const fim = texto.indexOf("\n## ", ini + 1);
+    const secao = texto.slice(ini, fim < 0 ? undefined : fim);
+
+    const itens = secao.split(/\n(?=- )/).filter((b) => b.startsWith("- "));
+    expect(itens.length, "a lista de promessas ficou vazia").toBeGreaterThan(0);
+
+    const problemas: string[] = [];
+    for (const item of itens) {
+      const titulo = item.split("\n")[0]!.slice(0, 60);
+      const m = /\(test: `([^`]+\.test\.ts)`\)/.exec(item);
+      if (!m) problemas.push(`sem teste citado: ${titulo}`);
+      else if (!existsSync(join(repoRoot, m[1]!))) problemas.push(`teste não existe (${m[1]}): ${titulo}`);
+    }
+    expect(problemas, problemas.join("\n")).toEqual([]);
+  });
+});
+
 describe("documentação: os pisos citados são os do código", () => {
   /**
    * O modo de falha exato de 2026-08-22: três documentos afirmavam um teto de

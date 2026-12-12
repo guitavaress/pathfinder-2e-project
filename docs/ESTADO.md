@@ -82,8 +82,10 @@ ficha → índice. Homônimos sempre listados.
 ## Mecânica em código — e a fronteira declarada de cada uma
 
 Esta é a tabela mais importante do arquivo. A coluna da direita não é lista de
-bugs: é o que a engine **sabe que não faz**, declarado no próprio código. O alvo
-do projeto é ser impecável nessa coluna ([ADR-012](adr/0012-o-teto-esta-na-fonte.md)).
+bugs: é o que a engine **sabe que não faz**, declarado no próprio código. Os
+bugs — onde a coluna do meio promete algo que o código não cumpre — estão na
+seção logo abaixo da tabela, e consertá-los é o que define "pronto"
+([ADR-015](adr/0015-pronto-e-uma-campanha-sem-estado-mentindo.md)).
 
 | área | existe | a fronteira DECLARADA |
 |---|---|---|
@@ -102,6 +104,24 @@ do projeto é ser impecável nessa coluna ([ADR-012](adr/0012-o-teto-esta-na-fon
 | **Ações de perícia** | Demoralize, Trip, Grapple, Feint, Shove, Escape (Athletics e Acrobatics), Create a Diversion, Hide | **exceção declarada** à doutrina "regras como dados" (essas ações têm zero rule elements). Não modela duração, nem imunidade temporária, nem requisito de posição, nem o dano do crítico de Trip |
 | **Efeitos ativos** | `rules/active-effects.ts` + `GameState.effects`, com prazo lido do dado; reaplicar **repõe** a duração | expira em três limites (rodada, fim de combate, descanso). `hours`/`days` **não têm relógio** e caem no descanso. O registro cobre **só o jogador** |
 | **Declaração do que NÃO é executado** | `rules/coverage.ts` → `adjudicationFor`; fonte única em `declareAdjudicated`; evento SSE `adjudicated` + linha no resumo | pelos **quatro** caminhos que invocam habilidade de ficha: `spend_actions`, `roll_check`, `cast_spell` e `use_item` |
+
+### Onde a tabela acima está errada hoje
+
+Achados do code-review do projeto inteiro de **2026-12-12**, todos verificados no
+código. Cada um tem item no [ROADMAP](ROADMAP.md); enquanto o item não fecha, a
+linha correspondente da tabela promete mais do que entrega.
+
+| área | o que a tabela promete | o que o código faz | item |
+|---|---|---|---|
+| A rede | a `npm run sim` usa a sequência real do turno | chama `executeTool` direto, sem `dispatchToolCall`, sem reações inimigas nem o ramo de dying (que é cópia à mão de `resolveRoundEnd`) | W-12 |
+| Dying | 0 HP → dying | `update_state` e Treat Wounds com falha crítica levam a 0 HP sem dying; cura não limpa dying/unconscious; **wounded nunca é removido** | W-13 |
+| Descanso | cura inventada é rejeitada | com healer's toolkit, qualquer `hpDelta` positivo passa em combate, até em inimigo; **cura em aliado cura o jogador** | W-13 |
+| Condições | modificadores do dado, empilhamento RAW | duas listas do jogador (estado e combatente): frightened aplicado fora do combatente **não pesa na rolagem**; toda condição com valor decrementa por rodada; remover `frightened` não remove `frightened 2`; indecidível some sem `skipped` | W-14 |
+| Efeitos ativos | expira em três limites | `unlimited` nunca expira; unidade desconhecida vira `unlimited`; posturas coexistem | W-15 |
+| Magias | slot real, heightening | heighten sem slot daquele nível passa; efeito benigno em aliado cai no conjurador | W-17 |
+| Declaração | pelos quatro caminhos | o Strike do `roll_check` e a reação/free action do `spend_actions` não declaram; o `skipped` dos modificadores é descartado | W-18 |
+| Contrato | o schema zod manda | `actions: 0` vira 1 calado; JSON quebrado vira `{}`; nível acima da tabela de benchmarks fica preso nela | W-19 |
+| Brain | rejeição auditável | truncamento de corpo, de linhas e do bloco injetado acontece sem registro | W-21 |
 
 ## Regras como dados — o que a engine lê
 

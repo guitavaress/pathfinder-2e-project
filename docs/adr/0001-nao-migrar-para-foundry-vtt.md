@@ -4,7 +4,7 @@
 > Texto preservado por recorte, sem reescrita. Os números aqui são **snapshot**
 > da data em que foram medidos — o presente vive em [`../ESTADO.md`](../ESTADO.md).
 
-- **Status:** Aceito.
+- **Status:** Aceito. **Absorveu o ADR-011 em 2026-12-12** (ver a emenda no fim).
 - **Contexto:** O apelo do Foundry seria ganhar uma engine de regras madura "de
   graça". Mas essa engine **já existe neste projeto**, própria e testada, e o
   projeto já consome o *dataset* `pf2e` do Foundry sem depender do *runtime* dele.
@@ -22,3 +22,13 @@
   reescreveu a fase para posição RELACIONAL (sem grid), mantendo este ADR de pé.
   A cláusula segue valendo: geometria fina (área, elevação, terreno) é o gatilho.
 
+
+## Emendado em 2026-12-12 — absorve o ADR-011
+
+O [ADR-011](0011-posicao-e-relacao.md) foi fundido aqui: ele duplicava esta
+decisão e o plano que descrevia já estava retirado no HISTORICO. O que dele
+continua valendo é a restrição — **posição é relação, não geometria** — e a
+decisão nova da questão Q-E: **as reações com gatilho posicional ficam fora de
+escopo**, declaradas, não implementadas. As citações a "(Fase 3)" no código viram
+essa declaração. As medições e o desenho relacional seguem no arquivo do ADR-011
+como registro, para o caso de posição voltar à mesa numa proposta nova.

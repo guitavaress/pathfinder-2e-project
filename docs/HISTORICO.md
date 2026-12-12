@@ -225,6 +225,30 @@ pegou.
 
 ---
 
+## Congelado em 2026-12-12 — "Ilustrar cena" (PR #10, branch `feat/scene-image`)
+
+> Decidido na questão Q-J. **Não é fila de tarefas.**
+
+**O que a branch contém:** um botão on-demand que pede ao modelo uma descrição
+destilada da cena e gera a imagem localmente com ComfyUI + Z-Image Turbo (que
+venceu a bateria A/B de geradores), exibindo-a no chat. A aparência do
+protagonista vem do `Protagonist.md` do brain.
+
+**Por que parou:** em 2026-07-13 o dono priorizou continuidade de campanha. Na
+data do congelamento, a branch estava 90 commits atrás da `main`.
+
+**O que custaria trazer de volta:** além do rebase, **reescrever o swap de
+VRAM**. A branch descarrega o modelo do GM chamando o `lms.exe` do LM Studio
+(`packages/server/src/image/lms.ts`), que saiu de cena quando o GM migrou para o
+`llama-server` no WSL (PR #12, 2026-07-16). O equivalente hoje seria
+`gemma-down` → gerar → `gemma-up`, com o jogo fora do ar durante a geração
+(não há JIT load).
+
+O PR #10 foi fechado com esta nota; a branch continua no remoto como ponto de
+partida.
+
+---
+
 ## Planos retirados em 2026-08-15 — consultar, não obedecer
 
 > O que segue é o plano que existia da **Fase 3 em diante**, congelado no dia em
