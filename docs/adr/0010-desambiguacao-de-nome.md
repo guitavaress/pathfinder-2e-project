@@ -1,4 +1,68 @@
-# Colisão de nomes no índice do dataset — a decisão, com os números
+# ADR-010 — Desambiguação de nome: a intenção vem da origem, não da inferência
+
+> Migrado de `docs/DECISOES-E-CONTEXTO.md` em 2026-08-22 (ver [ADR-013](0013-documentacao-por-tempo-verbal.md)).
+> Texto preservado por recorte, sem reescrita. Os números aqui são **snapshot**
+> da data em que foram medidos — o presente vive em [`../ESTADO.md`](../ESTADO.md).
+
+
+**Data:** 2026-08-15 · **Status:** aceito, implementado na Fase 2.7
+
+**Contexto.** 309 nomes do dataset existem em duas ou mais categorias, com
+textos DIFERENTES — `Shake It Off` é reação em `actions` e feat de bárbaro em
+`feats`; `Fly` é ação de voar e magia. O índice por nome é primeiro-ganha por
+precedência de categoria, então o GM lia a errada em **47 dos 53** pares
+`feats`×`actions` medidos (Jaccard < 0,6). Era a causa de FAILs na bateria.
+
+**Decisão.** Três forças, nesta ordem, em `rules/sheet-lookup.ts`:
+
+1. **Referência explícita** (uuid ou categoria). A paleta `@` da UI manda o
+   documento que o JOGADOR escolheu; a engine fixa no turno (`session.turnRefs`,
+   um turno só) e o `lookup_rule` consulta antes de qualquer coisa que o modelo
+   tenha pedido. Sem casamento por nome, não há colisão possível.
+2. **Portão da ficha.** Se o personagem nomeia exatamente um dos lados, aquele
+   é o certo — decidido em código. Cobre **172 das 309** colisões (56%).
+3. **Índice**, inalterado, para a prosa livre. Homônimos sempre LISTADOS.
+
+**Por que não só (2), como o rascunho original propunha.** Porque 131 colisões
+(42%) têm dois lados nomeáveis pela ficha: nenhum código as decide, só a
+intenção. E porque a alternativa — precedência estática por categoria —
+resolve **zero**: para `Shake It Off` a resposta certa depende da CLASSE do
+personagem, não da categoria; precedência estática só muda de quem é o erro.
+
+**Por que a referência não viaja como prosa.** Um marcador no texto ("Shake It
+Off (feat)") depende de o modelo repassar a categoria à tool. Isso é prompt,
+logo mitigação, e um 12B esquece — doutrina 1. A referência viaja **fora** da
+conversa, no payload do turno, e a engine a aplica sozinha.
+
+**Consequência honesta.** A paleta reduz a ambiguidade, não a elimina: texto
+livre continua existindo e continua caindo no portão e no índice. E 6 colisões
+não têm lado nenhum na ficha (bestiary, hazard) — ali quem escolhe é o modelo,
+com os dois à vista.
+
+**Efeito colateral que virou correção:** a nota de homônimo afirmava "esta é a
+que o personagem usa" mesmo quando ninguém tinha decidido. Agora ela diz quando
+a ficha NÃO decidiu. Era o estado mentindo (doutrina 4).
+
+**Revisitar quando:** a bateria medir o caminho da paleta (hoje ela só exercita
+prosa livre), ou se `lookupLocalRule` ganhar desambiguação semântica.
+
+
+---
+
+## Anexo — o rascunho de medição de 2026-08-14
+
+> Este anexo era `docs/colisao-de-nomes.md`, um arquivo que **nenhum outro
+> documento e nenhum ponto do código referenciava**. Foi absorvido aqui em
+> 2026-08-22 (ver [ADR-013](0013-documentacao-por-tempo-verbal.md)) porque é a
+> medição que originou esta decisão, e uma decisão sem a medição que a produziu
+> é uma opinião.
+>
+> **Atenção ao ler a tabela "167 / 128 / 14" abaixo:** ela está errada **de
+> propósito**. É o número do rascunho, antes de `deities` contar como categoria
+> da ficha. Os números corretos são **172 / 131 / 6**, e estão no corpo do ADR.
+> A tabela antiga fica porque mostra que a implementação corrigiu a estimativa
+> — apagá-la esconderia isso.
+
 
 > **DECIDIDO e IMPLEMENTADO em 2026-08-15** (Fase 2.7, ADR-010). O usuário
 > escolheu o portão da ficha **e** acrescentou a peça que faltava: se a UI

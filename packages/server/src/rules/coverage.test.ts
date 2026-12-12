@@ -15,30 +15,23 @@ import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { auditCharacter, datasetCoverageCensus, type CoverageVerdict } from "./coverage.js";
+import {
+  KNOWN_FLOOR,
+  MECHANIZED_FLOOR,
+  auditCharacter,
+  datasetCoverageCensus,
+  type CoverageVerdict,
+} from "./coverage.js";
 import { makeCorpus, makeCorpusCharacter } from "./corpus.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const hasGenerated = existsSync(join(here, "../../data/pf2e/generated"));
 
 /**
- * PISO DE CONHECIMENTO — medido em 2026-08-16 sobre 60 fichas geradas.
- *
- * Números ABSOLUTOS, não proporção, e a razão é uma lição de 2026-08-16: o
- * leitor de `GrantItem` fez a auditoria enxergar 149 documentos que a ficha
- * sempre teve (concedidos por feats) e que ela não contava. O MECANIZADO subiu
- * de 340 para 350 — e mesmo assim a PROPORÇÃO de cego subiu, de 60,8% para
- * 64,0%, porque o denominador cresceu. O teto proporcional acusou uma regressão
- * que não existia.
- *
- * Proporção não sobrevive a mudança de escopo; contagem absoluta sobrevive.
- * Estes dois pisos só podem SUBIR — acrescentar entradas nunca os reduz, e
- * qualquer mudança que faça a engine aplicar ou declarar MENOS é acusada. Se
- * subirem de verdade, suba o número no mesmo commit que causou a melhora: piso
- * frouxo não mede nada.
+ * Os pisos moram em `coverage.ts` (exportados) porque `docs-lint.test.ts`
+ * também os lê: a documentação chegou a afirmar um invariante que o código já
+ * havia trocado, e ninguém percebeu. Fonte única resolve.
  */
-const MECHANIZED_FLOOR = 350;
-const KNOWN_FLOOR = 535; // mecanizado + declarado: o que a engine não ignora
 const CORPUS_SIZE = 60;
 const CORPUS_SEED = 1234;
 

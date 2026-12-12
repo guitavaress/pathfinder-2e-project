@@ -45,6 +45,29 @@ export const CONSUMED_KEYS = new Set([
   "Immunity",
 ]);
 
+/**
+ * PISO DE CONHECIMENTO — o invariante do `[T9]`, medido sobre o corpus gerado.
+ *
+ * Números ABSOLUTOS, não proporção, e a razão é uma lição de 2026-08-16: o
+ * leitor de `GrantItem` fez a auditoria enxergar documentos que a ficha sempre
+ * teve e não contava. O MECANIZADO subiu — e mesmo assim a PROPORÇÃO de cego
+ * subiu junto, porque o denominador cresceu. O teto proporcional acusou uma
+ * regressão que não existia.
+ *
+ * Proporção não sobrevive a mudança de escopo; contagem absoluta sobrevive.
+ * Estes dois pisos só podem SUBIR — acrescentar entradas nunca os reduz, e
+ * qualquer mudança que faça a engine aplicar ou declarar MENOS é acusada. Se
+ * subirem de verdade, suba o número no mesmo commit que causou a melhora: piso
+ * frouxo não mede nada.
+ *
+ * Moram AQUI, e não no teste, porque `docs-lint.test.ts` os compara com o que
+ * o `docs/ESTADO.md` afirma — a documentação já chegou a citar um invariante
+ * (teto de 0,62) que o código havia trocado meses antes, e ninguém percebeu.
+ */
+export const MECHANIZED_FLOOR = 350;
+/** Mecanizado + declarado: o que a engine não ignora em silêncio. */
+export const KNOWN_FLOOR = 535;
+
 /** Categorias cujos rule elements a engine abre para a ficha. */
 const SHEET_CATEGORIES = ["feats", "classes", "heritages", "ancestries", "backgrounds"] as const;
 

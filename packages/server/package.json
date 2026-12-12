@@ -8,6 +8,7 @@
     "build": "tsc -p tsconfig.json",
     "data:pf2e": "tsx scripts/import-pf2e.ts",
     "sim": "tsx scripts/sim-battery.ts",
+    "status": "tsx scripts/status.ts",
     "test": "vitest run",
     "test:watch": "vitest"
   },
